@@ -1,0 +1,29 @@
+{
+  "id": "builtin.agent-memory",
+  "name": "记忆",
+  "summary": "智能体记下的长期记忆",
+  "description": "一条记忆一个文件，按智能体或按会话保存。智能体自己存取，也可以在设置里编辑。",
+  "hasSettings": true,
+  "locked": false,
+  "defaultEnabled": true,
+  "program": "agent-capabilities",
+  "routes": [
+    "/vantaloom.plugins.agent_memory.v1.AgentMemoryService/"
+  ],
+  "provides": [
+    "agent.memory",
+    "agent.turn-context.memory",
+    "harness.capability.agent-memory"
+  ],
+  "inject": [
+    "session.files"
+  ],
+  "optionalInject": [
+    "acp-host",
+    "conversations"
+  ],
+  "frontend": {
+    "entry": "web/index.mjs",
+    "css": "web/style.css"
+  }
+}

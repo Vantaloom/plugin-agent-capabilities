@@ -1,0 +1,24 @@
+{
+  "id": "official.agent-capabilities",
+  "kind": "suite",
+  "name": "智能体能力",
+  "version": "3.1.0",
+  "api": "1.1",
+  "publisher": "Vantaloom",
+  "official": true,
+  "category": "tool",
+  "summary": "给所有智能体共用的技能、规则、记忆和 MCP 服务",
+  "description": "给所有智能体共用的技能、规则、记忆和 MCP 服务。一起安装和更新，各自可以单独停用。",
+  "permissions": [
+    "filesystem",
+    "network",
+    "process"
+  ],
+  "plugins": [
+    "builtin.agent-skills",
+    "builtin.agent-rules",
+    "builtin.agent-memory",
+    "builtin.agent-mcp",
+    "builtin.agent-hooks"
+  ]
+}

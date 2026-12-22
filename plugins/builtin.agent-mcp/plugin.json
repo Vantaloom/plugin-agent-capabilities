@@ -1,0 +1,29 @@
+{
+  "id": "builtin.agent-mcp",
+  "name": "MCP 服务",
+  "summary": "接入 MCP 服务器的工具",
+  "description": "管理系统级、会话级和各智能体同步来的 MCP 服务。密钥存在 Vantaloom 里，不写进配置文件。",
+  "hasSettings": true,
+  "locked": false,
+  "defaultEnabled": true,
+  "program": "agent-capabilities",
+  "routes": [
+    "/vantaloom.plugins.agent_mcp.v1.AgentMcpService/"
+  ],
+  "provides": [
+    "agent.mcp",
+    "harness.capability.agent-mcp",
+    "resources.processes.agent-mcp"
+  ],
+  "inject": [
+    "session.files",
+    "harness"
+  ],
+  "optionalInject": [
+    "acp-host"
+  ],
+  "frontend": {
+    "entry": "web/index.mjs",
+    "css": "web/style.css"
+  }
+}

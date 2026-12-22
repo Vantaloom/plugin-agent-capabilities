@@ -1,0 +1,25 @@
+{
+  "id": "builtin.agent-rules",
+  "name": "规则",
+  "summary": "写给智能体的长期规矩",
+  "description": "读取和编辑各智能体的全局说明文件，以及会话所在工作区的规则文件，保存直接写回原文件。",
+  "hasSettings": true,
+  "locked": false,
+  "defaultEnabled": true,
+  "program": "agent-capabilities",
+  "routes": [
+    "/vantaloom.plugins.agent_rules.v1.AgentRulesService/"
+  ],
+  "provides": [
+    "agent.rules",
+    "agent.turn-context.rules"
+  ],
+  "optionalInject": [
+    "acp-host",
+    "conversations"
+  ],
+  "frontend": {
+    "entry": "web/index.mjs",
+    "css": "web/style.css"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "id": "builtin.agent-skills",
+  "name": "技能",
+  "summary": "智能体按需使用的技能",
+  "description": "管理系统级、会话级和各智能体同步来的技能。在输入框打「/skill」点名一个技能，这一轮把它的全文交给智能体照做。",
+  "hasSettings": true,
+  "locked": false,
+  "defaultEnabled": true,
+  "program": "agent-capabilities",
+  "routes": [
+    "/vantaloom.plugins.agent_skills.v1.AgentSkillsService/"
+  ],
+  "provides": [
+    "agent.skills",
+    "agent.turn-context.skills"
+  ],
+  "inject": [
+    "session.files"
+  ],
+  "optionalInject": [
+    "acp-host"
+  ],
+  "frontend": {
+    "entry": "web/index.mjs",
+    "css": "web/style.css"
+  }
+}

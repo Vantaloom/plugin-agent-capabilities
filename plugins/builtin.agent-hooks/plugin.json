@@ -1,0 +1,13 @@
+{
+  "id": "builtin.agent-hooks",
+  "name": "Hook",
+  "summary": "在事件发生时跑命令",
+  "description": "在工具调用、一轮开始或结束时运行命令。目前只有设置页，还不能配置。",
+  "hasSettings": true,
+  "locked": false,
+  "defaultEnabled": true,
+  "frontend": {
+    "entry": "web/index.mjs",
+    "css": "web/style.css"
+  }
+}
