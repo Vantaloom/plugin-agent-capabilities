@@ -36,7 +36,7 @@ export function capabilityPlugin(spec: {
         label,
         icon: spec.icon,
         mode: "scroll",
-        ...(spec.page ? { description: t(NS, `page.${spec.id}.description`), render: spec.page } : {}),
+        ...(spec.page ? { description: t(NS, `page.${spec.id}.description`), render: spec.page, pinnedByDefault: true } : {}),
       })
       if (spec.sessionPage) {
         ctx.ui.contribute<ConversationSettingsPageEntry>(CONVERSATION_SETTINGS_PAGES, {
