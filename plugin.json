@@ -14,11 +14,15 @@
     "network",
     "process"
   ],
+  "requires": {
+    "official.conversations": "3.2.0"
+  },
   "plugins": [
     "builtin.agent-skills",
     "builtin.agent-rules",
     "builtin.agent-memory",
     "builtin.agent-mcp",
-    "builtin.agent-hooks"
+    "builtin.agent-hooks",
+    "builtin.language-servers"
   ]
 }
