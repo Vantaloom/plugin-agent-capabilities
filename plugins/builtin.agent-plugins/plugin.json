@@ -1,0 +1,24 @@
+{
+  "id": "builtin.agent-plugins",
+  "name": "插件工具",
+  "summary": "智能体可以申请装插件，调试正在写的插件",
+  "description": "智能体能查市场里有什么插件、申请安装，也能加载并调试自己写的插件。安装和加载都要你点同意，任何权限模式下都一样。",
+  "translations": {
+    "en": {
+      "name": "Plugin tools",
+      "summary": "Agents can ask to install plugins and debug the ones they write",
+      "description": "Agents can look up plugins in the market, ask to install them, and load and debug plugins they write. Installing and loading always need your approval, in every permission mode."
+    }
+  },
+  "hasSettings": false,
+  "locked": false,
+  "defaultEnabled": true,
+  "program": "agent-capabilities",
+  "provides": [
+    "harness.capability.agent-plugins"
+  ],
+  "inject": [
+    "harness",
+    "plugin-market"
+  ]
+}

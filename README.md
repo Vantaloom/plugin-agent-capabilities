@@ -1,6 +1,6 @@
 # Agent capabilities
 
-What Vantaloom gives to every agent: skills, rules, memory, MCP servers and hooks. One package, five plugins that can be switched off one by one.
+What Vantaloom gives to every agent: skills, rules, memory, MCP servers, tools to install and debug Vantaloom plugins, and hooks. One package of plugins that can be switched off one by one.
 
 | Directory | |
 | --- | --- |
