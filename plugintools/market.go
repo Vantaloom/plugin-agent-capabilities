@@ -149,9 +149,6 @@ func (t *Tools) install(ctx context.Context, m *harnessv1.InvokeCapabilityToolRe
 	if p == nil {
 		return "", fmt.Errorf("the market has no plugin %q; look it up with %s", id, findTool)
 	}
-	if !p.GetSignatureVerified() {
-		return "", fmt.Errorf("%s is not signed by a publisher this Vantaloom trusts, so only the user can install it, in the market", p.GetId())
-	}
 	in := installedOf(snap, p.GetId())
 	verb := "安装"
 	if in != nil {
@@ -204,7 +201,11 @@ func installDetail(p *pmv1.MarketPluginItem, in *pmv1.InstalledMarketPluginItem,
 	if in != nil {
 		version = fmt.Sprintf("版本 %s → %s", in.GetVersion(), p.GetVersion())
 	}
-	lines := []string{fmt.Sprintf("%s · %s · %s", p.GetId(), version, firstNonEmpty(p.GetPublisher(), "未知发布者"))}
+	publisher := firstNonEmpty(p.GetPublisher(), "未知发布者")
+	if !p.GetOfficial() {
+		publisher += "（第三方）"
+	}
+	lines := []string{fmt.Sprintf("%s · %s · %s", p.GetId(), version, publisher)}
 	if p.GetSummary() != "" {
 		lines = append(lines, p.GetSummary())
 	}

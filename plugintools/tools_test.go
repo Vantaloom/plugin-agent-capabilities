@@ -135,10 +135,10 @@ func (k *fakeKernel) run(t *testing.T, tools *Tools, tool string, args map[strin
 func market() *fakeKernel {
 	return &fakeKernel{allow: true, snap: &pmv1.MarketSnapshot{
 		Catalog: []*pmv1.MarketPluginItem{
-			{Id: "acme.search", Name: "网页搜索", Version: "2.0.0", Publisher: "Acme", Summary: "搜网页", SignatureVerified: true, Installs: 3,
+			{Id: "acme.search", Name: "网页搜索", Version: "2.0.0", Publisher: "Acme", Summary: "搜网页", Installs: 3,
 				Requires: []*pmv1.PluginRequirement{{Id: "acme.base", PackageId: "acme.base", Name: "基础件", State: "install"}, {Id: "x", Name: "已装的", State: "ok"}}},
-			{Id: "acme.old", Name: "旧的", Version: "2.0.0", SignatureVerified: true, Installs: 9, Summary: "也能搜索网页"},
-			{Id: "acme.unsigned", Name: "没签名的", Version: "1.0.0"},
+			{Id: "acme.old", Name: "旧的", Version: "2.0.0", Official: true, Installs: 9, Summary: "也能搜索网页"},
+			{Id: "acme.other", Name: "无关的", Version: "1.0.0"},
 		},
 		Installed: []*pmv1.InstalledMarketPluginItem{{Id: "acme.old", Name: "旧的", Version: "1.0.0", Enabled: false}},
 	}}
@@ -149,7 +149,7 @@ func TestFind(t *testing.T) {
 	tools := start(t, k)
 	out, isErr := k.run(t, tools, findTool, map[string]any{"query": "搜 网页"})
 	if isErr || strings.Index(out, "acme.old 2.0.0") > strings.Index(out, "acme.search 2.0.0") ||
-		!strings.Contains(out, "[not installed]") || !strings.Contains(out, "[installed 1.0.0] (turned off)") || strings.Contains(out, "unsigned") {
+		!strings.Contains(out, "[not installed]") || !strings.Contains(out, "[installed 1.0.0] (turned off)") || strings.Contains(out, "acme.other") {
 		t.Fatalf("%v\n%s", isErr, out)
 	}
 	if out, _ := k.run(t, tools, findTool, nil); !strings.Contains(out, "acme.old 1.0.0") || strings.Contains(out, "acme.search") {
@@ -167,7 +167,7 @@ func TestInstallAsksTheUserInEveryMode(t *testing.T) {
 		t.Fatalf("declined, yet: %q %v", out, k.changes)
 	}
 	ask := k.asked[0]
-	if !ask.GetUserDecides() || ask.GetTitle() != "安装插件「网页搜索」" || !strings.Contains(ask.GetDetail(), "一起安装或更新：基础件") || !strings.Contains(ask.GetDetail(), "要查资料") {
+	if !ask.GetUserDecides() || ask.GetTitle() != "安装插件「网页搜索」" || !strings.Contains(ask.GetDetail(), "一起安装或更新：基础件") || !strings.Contains(ask.GetDetail(), "要查资料") || !strings.Contains(ask.GetDetail(), "Acme（第三方）") {
 		t.Fatalf("card: %v", ask)
 	}
 
@@ -191,10 +191,8 @@ func TestInstallUpdatesAndRefuses(t *testing.T) {
 		t.Fatalf("%q %v", out, k.changes)
 	}
 	k.asked = nil
-	for id, want := range map[string]string{"acme.unsigned": "not signed", "acme.none": "no plugin"} {
-		if out, isErr := k.run(t, tools, installTool, map[string]any{"plugin_id": id}); !isErr || !strings.Contains(out, want) {
-			t.Fatalf("%s: %q", id, out)
-		}
+	if out, isErr := k.run(t, tools, installTool, map[string]any{"plugin_id": "acme.none"}); !isErr || !strings.Contains(out, "no plugin") {
+		t.Fatalf("%q", out)
 	}
 	res, err := tools.InvokeCapabilityTool(t.Context(), connect.NewRequest(&harnessv1.InvokeCapabilityToolRequest{
 		ToolName: installTool, ArgumentsJson: `{"plugin_id":"acme.search"}`, ConversationId: "c1", CallerNodeId: "another-machine",
