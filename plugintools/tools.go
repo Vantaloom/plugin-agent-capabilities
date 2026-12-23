@@ -129,7 +129,7 @@ func (t *Tools) askUser(ctx context.Context, m *harnessv1.InvokeCapabilityToolRe
 		return fmt.Errorf("there is no conversation to ask the user in")
 	}
 	res, err := t.gate.CheckActionGrant(ctx, connect.NewRequest(&harnessv1.CheckActionGrantRequest{
-		Meta:           &commonv1.CommandMeta{TargetNodeId: "local"},
+		Meta:           &commonv1.CommandMeta{CommandId: m.GetToolCallId(), TargetNodeId: "local"},
 		ConversationId: m.GetConversationId(),
 		ScopeKey:       m.GetToolName(),
 		Title:          title,
