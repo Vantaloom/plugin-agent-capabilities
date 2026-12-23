@@ -2,7 +2,7 @@
   "id": "official.agent-capabilities",
   "kind": "suite",
   "name": "智能体能力",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "api": "1.1",
   "publisher": "Vantaloom",
   "official": true,
