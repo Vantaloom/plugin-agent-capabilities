@@ -19,6 +19,6 @@
   ],
   "inject": [
     "harness",
-    "plugin-market"
+    "pluginMarket"
   ]
 }

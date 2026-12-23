@@ -22,7 +22,7 @@ func newTools(env plugin.RuntimeEnv) *Tools {
 	copts := transport.DefaultConnectOptions()
 	return &Tools{
 		gate:      harnessv1connect.NewHarnessServiceClient(env.CapabilityClient("harness"), env.KernelURL, copts...),
-		market:    plugin_marketv1connect.NewPluginMarketServiceClient(env.CapabilityClient("plugin-market"), env.KernelURL, copts...),
+		market:    plugin_marketv1connect.NewPluginMarketServiceClient(env.CapabilityClient("pluginMarket"), env.KernelURL, copts...),
 		plugins:   env.KernelTransportClient(),
 		processes: env.KernelProcessClient(),
 		clientFor: env.CapabilityClient,
