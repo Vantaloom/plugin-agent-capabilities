@@ -11,7 +11,7 @@ import { MESSAGES, NS } from "./i18n"
 export const inject = ["ui"]
 
 export function apply(ctx: Context): void {
-  ctx.effect(() => registerMessages(NS, MESSAGES, "builtin.language-servers"))
+  ctx.effect(() => registerMessages(NS, MESSAGES))
   ctx.ui.contribute<SettingsPageEntry>(settingsPagesList(SETTINGS_DIALOG_IDS.extensions), {
     id: "language-servers",
     group: "extensions",

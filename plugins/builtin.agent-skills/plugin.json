@@ -3,6 +3,13 @@
   "name": "技能",
   "summary": "智能体按需使用的技能",
   "description": "管理系统级、会话级和各智能体同步来的技能。在输入框打「/skill」点名一个技能，这一轮把它的全文交给智能体照做。",
+  "translations": {
+    "en": {
+      "name": "Skills",
+      "summary": "Skills agents use when needed",
+      "description": "Manages the skills of the system, of a conversation and those synced from each agent. Type \"/skill\" in the composer to name one, and the agent gets its full text for that turn."
+    }
+  },
   "hasSettings": true,
   "locked": false,
   "defaultEnabled": true,

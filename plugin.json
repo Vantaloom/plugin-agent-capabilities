@@ -9,6 +9,13 @@
   "category": "tool",
   "summary": "给所有智能体共用的技能、规则、记忆和 MCP 服务",
   "description": "给所有智能体共用的技能、规则、记忆和 MCP 服务。一起安装和更新，各自可以单独停用。",
+  "translations": {
+    "en": {
+      "name": "Agent capabilities",
+      "summary": "Skills, rules, memory and MCP servers shared by all agents",
+      "description": "Skills, rules, memory and MCP servers shared by all agents. They are installed and updated together, and each can be turned off on its own."
+    }
+  },
   "permissions": [
     "filesystem",
     "network",

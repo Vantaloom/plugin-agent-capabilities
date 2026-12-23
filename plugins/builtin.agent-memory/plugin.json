@@ -3,6 +3,13 @@
   "name": "记忆",
   "summary": "智能体记下的长期记忆",
   "description": "一条记忆一个文件，按智能体或按会话保存。智能体自己存取，也可以在设置里编辑。",
+  "translations": {
+    "en": {
+      "name": "Memory",
+      "summary": "What agents remember for the long term",
+      "description": "One file per memory, kept per agent or per conversation. Agents read and write them on their own, and you can edit them in settings."
+    }
+  },
   "hasSettings": true,
   "locked": false,
   "defaultEnabled": true,

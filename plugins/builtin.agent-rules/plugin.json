@@ -3,6 +3,13 @@
   "name": "规则",
   "summary": "写给智能体的长期规矩",
   "description": "读取和编辑各智能体的全局说明文件，以及会话所在工作区的规则文件，保存直接写回原文件。",
+  "translations": {
+    "en": {
+      "name": "Rules",
+      "summary": "Lasting instructions for agents",
+      "description": "Reads and edits the global instruction file of each agent and the rule files of the workspace a conversation is in. Saving writes back to the original file."
+    }
+  },
   "hasSettings": true,
   "locked": false,
   "defaultEnabled": true,

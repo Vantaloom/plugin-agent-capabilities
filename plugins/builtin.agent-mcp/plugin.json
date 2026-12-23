@@ -3,6 +3,13 @@
   "name": "MCP 服务",
   "summary": "接入 MCP 服务器的工具",
   "description": "管理系统级、会话级和各智能体同步来的 MCP 服务。密钥存在 Vantaloom 里，不写进配置文件。",
+  "translations": {
+    "en": {
+      "name": "MCP servers",
+      "summary": "Tools from MCP servers",
+      "description": "Manages the MCP servers of the system, of a conversation and those synced from each agent. Keys are kept in Vantaloom and not written to config files."
+    }
+  },
   "hasSettings": true,
   "locked": false,
   "defaultEnabled": true,

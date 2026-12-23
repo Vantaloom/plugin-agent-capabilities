@@ -3,15 +3,10 @@ export const NS = "agent-capabilities"
 export const MESSAGES = {
   zh: {
     "plugin.builtin.agent-skills.name": "技能",
-    "plugin.builtin.agent-skills.summary": "agent 按需装配的技能",
     "plugin.builtin.agent-rules.name": "规则",
-    "plugin.builtin.agent-rules.summary": "写给 agent 的长期规矩",
     "plugin.builtin.agent-memory.name": "记忆",
-    "plugin.builtin.agent-memory.summary": "agent 记下的长期记忆",
     "plugin.builtin.agent-mcp.name": "MCP 服务",
-    "plugin.builtin.agent-mcp.summary": "接入 MCP 服务器的工具",
     "plugin.builtin.agent-hooks.name": "Hook",
-    "plugin.builtin.agent-hooks.summary": "在事件发生时跑命令",
 
     "page.skills.description": "系统级技能与各智能体同步的用户级技能",
     "page.rules.description": "各智能体的用户级全局说明与规则文档",
@@ -146,15 +141,10 @@ export const MESSAGES = {
   },
   en: {
     "plugin.builtin.agent-skills.name": "Skills",
-    "plugin.builtin.agent-skills.summary": "On-demand playbooks and scripts for the agent",
     "plugin.builtin.agent-rules.name": "Rules",
-    "plugin.builtin.agent-rules.summary": "Persistent guidelines for the agent",
     "plugin.builtin.agent-memory.name": "Memory",
-    "plugin.builtin.agent-memory.summary": "Long-term agent memory",
     "plugin.builtin.agent-mcp.name": "MCP Servers",
-    "plugin.builtin.agent-mcp.summary": "External tools via MCP servers",
     "plugin.builtin.agent-hooks.name": "Hooks",
-    "plugin.builtin.agent-hooks.summary": "Run commands on lifecycle events",
 
     "page.skills.description": "System skills and user-level skills synced from installed agents",
     "page.rules.description": "Global user-level instruction and rule files for each agent",

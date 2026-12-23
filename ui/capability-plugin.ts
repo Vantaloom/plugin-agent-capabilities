@@ -27,7 +27,7 @@ export function capabilityPlugin(spec: {
   return {
     inject: ["ui", "backend", "conversations"],
     apply(ctx: Context) {
-      ctx.effect(() => registerMessages(NS, MESSAGES, pluginId))
+      ctx.effect(() => registerMessages(NS, MESSAGES))
       const label = () => t(NS, `plugin.${pluginId}.name`)
       ctx.ui.contribute<SettingsPageEntry>(settingsPagesList(SETTINGS_DIALOG_IDS.extensions), {
         id: spec.id,

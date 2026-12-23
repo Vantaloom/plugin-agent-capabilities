@@ -3,6 +3,13 @@
   "name": "Hook",
   "summary": "在事件发生时跑命令",
   "description": "在工具调用、一轮开始或结束时运行命令。目前只有设置页，还不能配置。",
+  "translations": {
+    "en": {
+      "name": "Hooks",
+      "summary": "Run commands when something happens",
+      "description": "Runs commands on tool calls and when a turn starts or ends. For now there is only a settings page, with nothing to configure yet."
+    }
+  },
   "hasSettings": true,
   "locked": false,
   "defaultEnabled": true,
