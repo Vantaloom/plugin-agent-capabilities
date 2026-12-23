@@ -16,9 +16,9 @@ export function apply(ctx: Context): void {
     id: "language-servers",
     group: "extensions",
     order: 40,
-    label: t(NS, "plugin.name"),
+    label: () => t(NS, "plugin.name"),
     icon: CodeXmlIcon,
-    description: "把已装好的语言服务器接进智能体：诊断、跳转、引用、符号。",
+    description: () => t(NS, "page.description"),
     mode: "scroll",
   })
 }

@@ -28,7 +28,7 @@ export function capabilityPlugin(spec: {
     inject: ["ui", "backend", "conversations"],
     apply(ctx: Context) {
       ctx.effect(() => registerMessages(NS, MESSAGES, pluginId))
-      const label = t(NS, `plugin.${pluginId}.name`)
+      const label = () => t(NS, `plugin.${pluginId}.name`)
       ctx.ui.contribute<SettingsPageEntry>(settingsPagesList(SETTINGS_DIALOG_IDS.extensions), {
         id: spec.id,
         group: "extensions",
@@ -36,7 +36,7 @@ export function capabilityPlugin(spec: {
         label,
         icon: spec.icon,
         mode: "scroll",
-        ...(spec.page ? { description: t(NS, `page.${spec.id}.description`), render: spec.page, pinnedByDefault: true } : {}),
+        ...(spec.page ? { description: () => t(NS, `page.${spec.id}.description`), render: spec.page, pinnedByDefault: true } : {}),
       })
       if (spec.sessionPage) {
         ctx.ui.contribute<ConversationSettingsPageEntry>(CONVERSATION_SETTINGS_PAGES, {
@@ -44,7 +44,7 @@ export function capabilityPlugin(spec: {
           order: spec.sessionPage.order,
           label,
           icon: spec.icon,
-          description: t(NS, `session.${spec.id}.description`),
+          description: () => t(NS, `session.${spec.id}.description`),
           render: spec.sessionPage.render,
         })
       }
