@@ -7,7 +7,6 @@ import (
 	"vantaloom.dev/proto/gen/vantaloom/plugins/acp_host/v1/acp_hostv1connect"
 	"vantaloom.dev/proto/gen/vantaloom/plugins/agent_skills/v1/agent_skillsv1connect"
 	"vantaloom.dev/sdk/go/plugin"
-	"vantaloom.dev/sdk/go/transport"
 )
 
 // Mount starts builtin.agent-skills, which implements AgentSkillsService: Vantaloom's own
@@ -25,9 +24,9 @@ func Mount(env plugin.RuntimeEnv, _ *plugin.Scope, mux *http.ServeMux) error {
 	if err != nil {
 		return err
 	}
-	path, h := agent_skillsv1connect.NewAgentSkillsServiceHandler(store, transport.DefaultHandlerOptions()...)
+	path, h := agent_skillsv1connect.NewAgentSkillsServiceHandler(store, env.HandlerOptions()...)
 	mux.Handle(path, h)
-	tpath, th := acp_hostv1connect.NewAgentTurnContextServiceHandler(TurnContext{Store: store}, transport.DefaultHandlerOptions()...)
+	tpath, th := acp_hostv1connect.NewAgentTurnContextServiceHandler(TurnContext{Store: store}, env.HandlerOptions()...)
 	mux.Handle(tpath, th)
 	return nil
 }

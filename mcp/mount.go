@@ -11,7 +11,6 @@ import (
 	"vantaloom.dev/proto/gen/vantaloom/resources/v1/resourcesv1connect"
 	"vantaloom.dev/sdk/go/config"
 	"vantaloom.dev/sdk/go/plugin"
-	"vantaloom.dev/sdk/go/transport"
 )
 
 // Mount starts builtin.agent-mcp, which implements AgentMcpService.
@@ -38,7 +37,7 @@ func Mount(env plugin.RuntimeEnv, scope *plugin.Scope, mux *http.ServeMux) error
 	}
 	scope.OnDispose(svc.Close)
 	scope.Go("agent-mcp.janitor", svc.RunJanitor)
-	opts := transport.DefaultHandlerOptions()
+	opts := env.HandlerOptions()
 	path, h := agent_mcpv1connect.NewAgentMcpServiceHandler(svc, opts...)
 	mux.Handle(path, h)
 	cpath, ch := harnessv1connect.NewHarnessCapabilityServiceHandler(Capability{Service: svc}, opts...)

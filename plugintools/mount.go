@@ -13,7 +13,7 @@ import (
 
 // Mount starts builtin.agent-plugins.
 func Mount(env plugin.RuntimeEnv, _ *plugin.Scope, mux *http.ServeMux) error {
-	path, h := harnessv1connect.NewHarnessCapabilityServiceHandler(newTools(env), transport.DefaultHandlerOptions()...)
+	path, h := harnessv1connect.NewHarnessCapabilityServiceHandler(newTools(env), env.HandlerOptions()...)
 	mux.Handle(path, h)
 	return nil
 }

@@ -9,7 +9,6 @@ import (
 	"vantaloom.dev/proto/gen/vantaloom/plugins/agent_memory/v1/agent_memoryv1connect"
 	"vantaloom.dev/proto/gen/vantaloom/plugins/conversations/v1/conversationsv1connect"
 	"vantaloom.dev/sdk/go/plugin"
-	"vantaloom.dev/sdk/go/transport"
 )
 
 // Mount starts builtin.agent-memory, which implements AgentMemoryService: memory the way
@@ -29,7 +28,7 @@ func Mount(env plugin.RuntimeEnv, _ *plugin.Scope, mux *http.ServeMux) error {
 	if err != nil {
 		return err
 	}
-	opts := transport.DefaultHandlerOptions()
+	opts := env.HandlerOptions()
 	path, h := agent_memoryv1connect.NewAgentMemoryServiceHandler(store, opts...)
 	mux.Handle(path, h)
 	tpath, th := acp_hostv1connect.NewAgentTurnContextServiceHandler(TurnContext{Store: store}, opts...)
